@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Mall Directory</title>
+	<meta name="description" content="Discover shops, dining, and services in our mall directory. Browse by category, A–Z, or search." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<div class="container header-inner">
+			<a class="brand" href="/" aria-label="Mall Directory Home">
+				<span class="brand-icon" aria-hidden="true">🏬</span>
+				<span class="brand-name">Mall Directory</span>
+			</a>
+			<nav class="top-nav" aria-label="Primary">
+				<ul>
+					<li><a href="#" class="is-active">Directory</a></li>
+					<li><a href="#">Promotions</a></li>
+					<li><a href="#">Events</a></li>
+					<li><a href="#">Contact</a></li>
+				</ul>
+			</nav>
+			<div class="lang-switch" aria-label="Language">
+				<button class="lang-btn" data-lang="en" aria-pressed="true">ENG</button>
+				<button class="lang-btn" data-lang="zh">中文</button>
+				<button class="lang-btn" data-lang="bm">BM</button>
+			</div>
+		</div>
+	</header>
+
+	<main id="main" class="site-main" role="main">
+		<section class="hero">
+			<div class="container">
+				<h1 class="page-title">Directory</h1>
+				<p class="page-subtitle">Browse shops by category, alphabet, or use search.</p>
+			</div>
+		</section>
+
+		<section class="search-and-filters">
+			<div class="container">
+				<div class="search-row">
+					<div class="search-box">
+						<label for="search-input" class="visually-hidden">Search directory</label>
+						<input id="search-input" type="search" placeholder="Search shops, categories, or keywords" autocomplete="off" />
+						<button id="clear-search" class="clear-btn" aria-label="Clear search">&times;</button>
+					</div>
+					<div class="popular-categories" aria-label="Popular Categories">
+						<button class="chip" data-category="F&B">F&amp;B</button>
+						<button class="chip" data-category="Fashion">Fashion</button>
+						<button class="chip" data-category="Digital">Digital</button>
+					</div>
+				</div>
+				<div id="search-suggestions" class="suggestions" role="listbox" aria-label="Search suggestions"></div>
+
+				<div class="filters-row">
+					<div class="selects">
+						<label class="select">
+							<span class="select-label">Category</span>
+							<select id="filter-category">
+								<option value="All">All</option>
+								<option>Food &amp; Beverages</option>
+								<option>Fashion</option>
+								<option>Beauty</option>
+								<option>Entertainment</option>
+								<option>Digital</option>
+								<option>Services</option>
+							</select>
+						</label>
+						<label class="select">
+							<span class="select-label">Level</span>
+							<select id="filter-level">
+								<option value="All">All</option>
+								<option>LG</option>
+								<option>G</option>
+								<option>F1</option>
+								<option>F2</option>
+							</select>
+						</label>
+					</div>
+					<div class="letters" id="letters" aria-label="A to Z filter">
+						<button class="letter is-active" data-letter="All">All</button>
+						<button class="letter" data-letter="0-9">0-9</button>
+						<button class="letter" data-letter="A">A</button>
+						<button class="letter" data-letter="B">B</button>
+						<button class="letter" data-letter="C">C</button>
+						<button class="letter" data-letter="D">D</button>
+						<button class="letter" data-letter="E">E</button>
+						<button class="letter" data-letter="F">F</button>
+						<button class="letter" data-letter="G">G</button>
+						<button class="letter" data-letter="H">H</button>
+						<button class="letter" data-letter="I">I</button>
+						<button class="letter" data-letter="J">J</button>
+						<button class="letter" data-letter="K">K</button>
+						<button class="letter" data-letter="L">L</button>
+						<button class="letter" data-letter="M">M</button>
+						<button class="letter" data-letter="N">N</button>
+						<button class="letter" data-letter="O">O</button>
+						<button class="letter" data-letter="P">P</button>
+						<button class="letter" data-letter="Q">Q</button>
+						<button class="letter" data-letter="R">R</button>
+						<button class="letter" data-letter="S">S</button>
+						<button class="letter" data-letter="T">T</button>
+						<button class="letter" data-letter="U">U</button>
+						<button class="letter" data-letter="V">V</button>
+						<button class="letter" data-letter="W">W</button>
+						<button class="letter" data-letter="X">X</button>
+						<button class="letter" data-letter="Y">Y</button>
+						<button class="letter" data-letter="Z">Z</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="results">
+			<div class="container">
+				<div id="results-summary" class="results-summary" aria-live="polite"></div>
+				<div id="cards" class="cards" role="list"></div>
+				<div class="load-more-row">
+					<button id="load-more" class="load-more">Load More</button>
+				</div>
+				<div id="no-results" class="no-results" hidden>
+					<p>Update filters to see shops</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer" role="contentinfo">
+		<div class="container footer-inner">
+			<div class="footer-col">
+				<h3>Company</h3>
+				<ul>
+					<li><a href="#">About Us</a></li>
+					<li><a href="#">Promotions</a></li>
+					<li><a href="#">Events</a></li>
+					<li><a href="#">Careers</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h3>Customer Care</h3>
+				<ul>
+					<li><a href="#">FAQs</a></li>
+					<li><a href="#">Getting Here</a></li>
+					<li><a href="#">Amenities</a></li>
+					<li><a href="#">Privacy Policy</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h3>Connect</h3>
+				<ul class="socials">
+					<li><a href="#" aria-label="Facebook">Facebook</a></li>
+					<li><a href="#" aria-label="Instagram">Instagram</a></li>
+					<li><a href="#" aria-label="YouTube">YouTube</a></li>
+					<li><a href="#" aria-label="TikTok">TikTok</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="legal">
+			<div class="container">
+				<p>&copy; <span id="year"></span> Mall Directory. All Rights Reserved.</p>
+			</div>
+		</div>
+	</footer>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script src="./script.js"></script>
+</body>
+</html>
+
+
